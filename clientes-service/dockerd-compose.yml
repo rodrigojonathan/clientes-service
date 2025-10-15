@@ -1,0 +1,17 @@
+
+version: '3.9'
+
+services:
+  clientes-service:
+    image: clientes-service:latest
+    container_name: clientes-service-app
+    build:
+      context: .
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:7777/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_REDIS_HOST: host.docker.internal
+      SPRING_REDIS_PORT: 6379
